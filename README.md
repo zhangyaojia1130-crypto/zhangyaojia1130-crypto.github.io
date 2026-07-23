@@ -30,3 +30,4 @@ Enable Pages on this repository (branch `main`, root `/`). The site will be avai
 - Removed non-functional Export / Compare CTAs
 - Removed unused `csatLift` display field
 - Mount form controls once; refresh only calculated outputs
+- Theme: teal → cyan → ocean blue tech gradient
