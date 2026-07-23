@@ -6,14 +6,22 @@
     <title>DerbySoft AI Voice Agent ROI Simulator</title>
     <style>
       :root {
-        --bg: #ffffff;
-        --text: #00131c;
-        --aqua: #00ffff;
-        --purple: #8800ff;
-        --fuchsia: #ff00dd;
-        --border: rgba(0, 19, 28, 0.1);
-        --muted: rgba(0, 19, 28, 0.7);
-        --muted-light: rgba(0, 19, 28, 0.55);
+        --bg: #f3fafc;
+        --text: #04212b;
+        --teal: #00d4aa;
+        --cyan: #00b8d9;
+        --ocean: #0077c8;
+        --accent: var(--cyan);
+        --border: rgba(4, 33, 43, 0.1);
+        --muted: rgba(4, 33, 43, 0.7);
+        --muted-light: rgba(4, 33, 43, 0.55);
+        --tech-gradient: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 48%, var(--ocean) 100%);
+        --tech-glow: linear-gradient(
+          135deg,
+          rgba(0, 212, 170, 0.14) 0%,
+          rgba(0, 184, 217, 0.1) 48%,
+          rgba(0, 119, 200, 0.12) 100%
+        );
       }
 
       * {
@@ -22,7 +30,10 @@
 
       body {
         margin: 0;
-        background: var(--bg);
+        background:
+          radial-gradient(ellipse 80% 50% at 12% -10%, rgba(0, 212, 170, 0.16), transparent 55%),
+          radial-gradient(ellipse 70% 45% at 90% 0%, rgba(0, 119, 200, 0.14), transparent 50%),
+          linear-gradient(180deg, #eef9fb 0%, var(--bg) 42%, #e8f4f8 100%);
         color: var(--text);
         font-family: "Segoe UI", "Helvetica Neue", sans-serif;
         text-align: left;
@@ -55,7 +66,7 @@
 
       .hero-gradient,
       .bar-fill {
-        background: linear-gradient(135deg, var(--aqua) 0%, var(--purple) 52%, var(--fuchsia) 100%);
+        background: var(--tech-gradient);
       }
 
       .hero {
@@ -63,8 +74,9 @@
       }
 
       .hero-gradient {
-        height: 6px;
+        height: 8px;
         width: 100%;
+        box-shadow: 0 0 24px rgba(0, 184, 217, 0.35);
       }
 
       .hero-body {
@@ -79,14 +91,16 @@
         min-width: 120px;
         min-height: 48px;
         padding: 14px 16px;
-        border: 1px solid rgba(0, 19, 28, 0.14);
+        border: 1px solid rgba(0, 184, 217, 0.28);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(0, 212, 170, 0.06));
+        box-shadow: 0 0 0 1px rgba(0, 119, 200, 0.04);
         margin-bottom: 20px;
       }
 
       .brand-overline {
         font-size: 12px;
         letter-spacing: 0.22em;
-        color: rgba(0, 19, 28, 0.6);
+        color: var(--ocean);
         line-height: 150%;
       }
 
@@ -144,18 +158,20 @@
         justify-content: center;
         min-height: 46px;
         padding: 0 20px;
-        border: 1px solid var(--aqua);
+        border: 1px solid var(--cyan);
         background: #ffffff;
         color: var(--text);
         cursor: pointer;
-        transition: background 0.2s ease;
+        transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         font-size: 14px;
         font-weight: 600;
         line-height: 150%;
       }
 
       .btn:hover {
-        background: rgba(136, 0, 255, 0.05);
+        background: rgba(0, 184, 217, 0.08);
+        border-color: var(--ocean);
+        box-shadow: 0 0 0 3px rgba(0, 184, 217, 0.12);
       }
 
       .stats-grid {
@@ -251,8 +267,9 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        border: 2px solid var(--purple);
+        border: 2px solid var(--cyan);
         background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.18);
         cursor: pointer;
       }
 
@@ -260,8 +277,9 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        border: 2px solid var(--purple);
+        border: 2px solid var(--cyan);
         background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.18);
         cursor: pointer;
       }
 
@@ -342,13 +360,8 @@
       }
 
       .summary-row.highlight {
-        border-color: rgba(136, 0, 255, 0.35);
-        background: linear-gradient(
-          135deg,
-          rgba(0, 255, 255, 0.1) 0%,
-          rgba(136, 0, 255, 0.08) 52%,
-          rgba(255, 0, 221, 0.1) 100%
-        );
+        border-color: rgba(0, 184, 217, 0.4);
+        background: var(--tech-glow);
       }
 
       .summary-label {
@@ -373,13 +386,9 @@
       .snapshot-icon {
         width: 40px;
         height: 40px;
-        border: 1px solid var(--aqua);
-        background: linear-gradient(
-          135deg,
-          rgba(0, 255, 255, 0.15) 0%,
-          rgba(136, 0, 255, 0.1) 52%,
-          rgba(255, 0, 221, 0.15) 100%
-        );
+        border: 1px solid rgba(0, 184, 217, 0.55);
+        background: var(--tech-glow);
+        box-shadow: inset 0 0 18px rgba(0, 212, 170, 0.18);
       }
 
       .bars {
